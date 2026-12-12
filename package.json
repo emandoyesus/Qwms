@@ -1,0 +1,14 @@
+{
+  "name": "qwms",
+  "version": "0.1.0",
+  "description": "Queue & Workflow Management System for autonomous AI agents",
+  "type": "module",
+  "main": "dist/index.js",
+  "scripts": {
+    "build": "tsc",
+    "typecheck": "tsc --noEmit"
+  },
+  "devDependencies": {
+    "typescript": "^5.7.0"
+  }
+}
