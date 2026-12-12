@@ -1,0 +1,28 @@
+import type { AgentResult } from './agent';
+
+export interface EvaluationScore {
+  taskId: string;
+  passed: boolean;
+  score: number;
+  notes: string;
+}
+
+/**
+ * Evaluates agent execution results against basic completion and step-budget criteria.
+ */
+export class OutputEvaluator {
+  evaluate(result: AgentResult, maxExpectedSteps = 5): EvaluationScore {
+    const completed = result.status === 'completed';
+    const withinBudget = result.stepsExecuted <= maxExpectedSteps;
+    const score = completed ? (withinBudget ? 1.0 : 0.7) : 0.0;
+
+    return {
+      taskId: result.taskId,
+      passed: completed && result.output.trim().length > 0,
+      score,
+      notes: completed
+        ? `Completed in ${result.stepsExecuted} step(s)`
+        : 'Task failed to complete',
+    };
+  }
+}
