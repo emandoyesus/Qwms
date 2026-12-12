@@ -1,0 +1,32 @@
+export type LogLevel = 'debug' | 'info' | 'warn' | 'error';
+
+export interface LogRecord {
+  level: LogLevel;
+  message: string;
+  timestamp: string;
+  context?: Record<string, unknown>;
+}
+
+/**
+ * Structured logger for agent lifecycle and queue events.
+ */
+export class Logger {
+  log(level: LogLevel, message: string, context?: Record<string, unknown>): LogRecord {
+    const record: LogRecord = {
+      level,
+      message,
+      timestamp: new Date().toISOString(),
+      context,
+    };
+    console.log(JSON.stringify(record));
+    return record;
+  }
+
+  info(message: string, context?: Record<string, unknown>): LogRecord {
+    return this.log('info', message, context);
+  }
+
+  error(message: string, context?: Record<string, unknown>): LogRecord {
+    return this.log('error', message, context);
+  }
+}
