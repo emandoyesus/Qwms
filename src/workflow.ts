@@ -1,0 +1,39 @@
+import { AgentRunner, type AgentResult, type AgentTask } from './agent';
+import { TaskQueue, type TaskPriority } from './queue';
+
+export interface WorkflowStep {
+  task: AgentTask;
+  priority?: TaskPriority;
+}
+
+/**
+ * Coordinates queued agent tasks and executes them sequentially via AgentRunner.
+ */
+export class WorkflowEngine {
+  private readonly runner: AgentRunner;
+  private readonly queue: TaskQueue;
+
+  constructor(runner = new AgentRunner(), queue = new TaskQueue()) {
+    this.runner = runner;
+    this.queue = queue;
+  }
+
+  enqueueSteps(steps: WorkflowStep[]): void {
+    for (const step of steps) {
+      this.queue.enqueue(step.task, step.priority ?? 'normal');
+    }
+  }
+
+  async runAll(): Promise<AgentResult[]> {
+    const results: AgentResult[] = [];
+    while (this.queue.size() > 0) {
+      const next = this.queue.dequeue();
+      if (!next) {
+        break;
+      }
+      const result = await this.runner.run(next.task);
+      results.push(result);
+    }
+    return results;
+  }
+}
