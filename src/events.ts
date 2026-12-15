@@ -1,0 +1,27 @@
+export type AgentEventType = 'task:queued' | 'task:started' | 'task:completed' | 'task:failed';
+
+export type AgentEventListener = (payload: { taskId: string; timestamp: number }) => void;
+
+/**
+ * Minimal pub/sub event bus for observing agent task lifecycle transitions.
+ */
+export class AgentEventBus {
+  private readonly listeners = new Map<AgentEventType, Set<AgentEventListener>>();
+
+  on(event: AgentEventType, listener: AgentEventListener): void {
+    const group = this.listeners.get(event) ?? new Set<AgentEventListener>();
+    group.add(listener);
+    this.listeners.set(event, group);
+  }
+
+  emit(event: AgentEventType, taskId: string): void {
+    const group = this.listeners.get(event);
+    if (!group) {
+      return;
+    }
+    const payload = { taskId, timestamp: Date.now() };
+    for (const listener of group) {
+      listener(payload);
+    }
+  }
+}
