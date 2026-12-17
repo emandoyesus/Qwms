@@ -1,6 +1,6 @@
 # Qwms
 
-Queue & Workflow Management System for autonomous AI agents.
+Queue & Workflow Management System for autonomous AI agentss.
 
 ## Overview
 `Qwms` provides a lightweight, type-safe runtime for scheduling, routing, and evaluating multi-step agent tasks.
