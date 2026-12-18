@@ -26,6 +26,14 @@ export class AgentMemory {
     return this.store.has(key);
   }
 
+  delete(key: string): boolean {
+    return this.store.delete(key);
+  }
+
+  keys(): string[] {
+    return Array.from(this.store.keys());
+  }
+
   clear(): void {
     this.store.clear();
   }
