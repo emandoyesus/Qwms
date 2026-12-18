@@ -36,6 +36,18 @@ export class TaskQueue {
     return this.items.shift();
   }
 
+  peek(): QueuedTask | undefined {
+    return this.items[0];
+  }
+
+  clear(): void {
+    this.items = [];
+  }
+
+  isEmpty(): boolean {
+    return this.items.length === 0;
+  }
+
   size(): number {
     return this.items.length;
   }
