@@ -22,8 +22,16 @@ export class Logger {
     return record;
   }
 
+  debug(message: string, context?: Record<string, unknown>): LogRecord {
+    return this.log('debug', message, context);
+  }
+
   info(message: string, context?: Record<string, unknown>): LogRecord {
     return this.log('info', message, context);
+  }
+
+  warn(message: string, context?: Record<string, unknown>): LogRecord {
+    return this.log('warn', message, context);
   }
 
   error(message: string, context?: Record<string, unknown>): LogRecord {
