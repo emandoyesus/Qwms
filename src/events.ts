@@ -14,6 +14,21 @@ export class AgentEventBus {
     this.listeners.set(event, group);
   }
 
+  off(event: AgentEventType, listener: AgentEventListener): void {
+    const group = this.listeners.get(event);
+    if (!group) {
+      return;
+    }
+    group.delete(listener);
+    if (group.size === 0) {
+      this.listeners.delete(event);
+    }
+  }
+
+  clear(): void {
+    this.listeners.clear();
+  }
+
   emit(event: AgentEventType, taskId: string): void {
     const group = this.listeners.get(event);
     if (!group) {
