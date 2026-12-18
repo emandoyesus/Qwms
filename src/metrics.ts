@@ -34,4 +34,18 @@ export class MetricsCollector {
       totalSteps: this.totalSteps,
     };
   }
+
+  successRate(): number {
+    if (this.totalTasks === 0) {
+      return 0;
+    }
+    return this.completedTasks / this.totalTasks;
+  }
+
+  reset(): void {
+    this.totalTasks = 0;
+    this.completedTasks = 0;
+    this.failedTasks = 0;
+    this.totalSteps = 0;
+  }
 }
