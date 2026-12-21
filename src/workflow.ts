@@ -24,6 +24,14 @@ export class WorkflowEngine {
     }
   }
 
+  pendingCount(): number {
+    return this.queue.size();
+  }
+
+  clearQueue(): void {
+    this.queue.clear();
+  }
+
   async runAll(): Promise<AgentResult[]> {
     const results: AgentResult[] = [];
     while (this.queue.size() > 0) {
