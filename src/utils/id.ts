@@ -7,3 +7,10 @@ export function generateTaskId(prefix = 'task'): string {
   counter += 1;
   return `${prefix}-${Date.now()}-${counter}`;
 }
+
+/**
+ * Resets the internal task ID sequence counter (useful in tests).
+ */
+export function resetIdCounter(): void {
+  counter = 0;
+}
