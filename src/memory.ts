@@ -34,6 +34,10 @@ export class AgentMemory {
     return Array.from(this.store.keys());
   }
 
+  size(): number {
+    return this.store.size;
+  }
+
   clear(): void {
     this.store.clear();
   }
