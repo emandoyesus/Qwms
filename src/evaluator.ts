@@ -25,4 +25,8 @@ export class OutputEvaluator {
         : 'Task failed to complete',
     };
   }
+
+  evaluateAll(results: AgentResult[], maxExpectedSteps = 5): EvaluationScore[] {
+    return results.map((result) => this.evaluate(result, maxExpectedSteps));
+  }
 }
