@@ -19,8 +19,19 @@ const PRIORITY_WEIGHT: Record<TaskPriority, number> = {
  */
 export class TaskQueue {
   private items: QueuedTask[] = [];
+  private readonly maxSize?: number;
+
+  constructor(maxSize?: number) {
+    if (maxSize !== undefined && maxSize <= 0) {
+      throw new Error('TaskQueue maxSize must be greater than zero');
+    }
+    this.maxSize = maxSize;
+  }
 
   enqueue(task: AgentTask, priority: TaskPriority = 'normal'): void {
+    if (this.maxSize !== undefined && this.items.length >= this.maxSize) {
+      throw new Error(`TaskQueue capacity exceeded (maxSize=${this.maxSize})`);
+    }
     this.items.push({
       task,
       priority,
