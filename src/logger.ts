@@ -7,10 +7,23 @@ export interface LogRecord {
   context?: Record<string, unknown>;
 }
 
+const LOG_LEVEL_WEIGHT: Record<LogLevel, number> = {
+  debug: 10,
+  info: 20,
+  warn: 30,
+  error: 40,
+};
+
 /**
  * Structured logger for agent lifecycle and queue events.
  */
 export class Logger {
+  private readonly minLevel: LogLevel;
+
+  constructor(minLevel: LogLevel = 'debug') {
+    this.minLevel = minLevel;
+  }
+
   log(level: LogLevel, message: string, context?: Record<string, unknown>): LogRecord {
     const record: LogRecord = {
       level,
@@ -18,7 +31,9 @@ export class Logger {
       timestamp: new Date().toISOString(),
       context,
     };
-    console.log(JSON.stringify(record));
+    if (LOG_LEVEL_WEIGHT[level] >= LOG_LEVEL_WEIGHT[this.minLevel]) {
+      console.log(JSON.stringify(record));
+    }
     return record;
   }
 
