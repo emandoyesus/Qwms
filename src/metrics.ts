@@ -42,6 +42,13 @@ export class MetricsCollector {
     return this.completedTasks / this.totalTasks;
   }
 
+  averageSteps(): number {
+    if (this.totalTasks === 0) {
+      return 0;
+    }
+    return this.totalSteps / this.totalTasks;
+  }
+
   reset(): void {
     this.totalTasks = 0;
     this.completedTasks = 0;
