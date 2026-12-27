@@ -14,3 +14,12 @@ export function validateTask(task: AgentTask): void {
     throw new Error('AgentTask.maxSteps must be greater than zero');
   }
 }
+
+/**
+ * Validates every task in a batch using validateTask.
+ */
+export function validateTaskBatch(tasks: AgentTask[]): void {
+  for (const task of tasks) {
+    validateTask(task);
+  }
+}
