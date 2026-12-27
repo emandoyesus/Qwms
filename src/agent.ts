@@ -18,6 +18,9 @@ export class AgentRunner {
   private readonly defaultMaxSteps: number;
 
   constructor(defaultMaxSteps = 10) {
+    if (defaultMaxSteps <= 0) {
+      throw new Error('AgentRunner defaultMaxSteps must be greater than zero');
+    }
     this.defaultMaxSteps = defaultMaxSteps;
   }
 
