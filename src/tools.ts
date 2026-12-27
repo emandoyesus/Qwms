@@ -29,4 +29,8 @@ export class ToolRegistry {
   listNames(): string[] {
     return Array.from(this.tools.keys());
   }
+
+  count(): number {
+    return this.tools.size;
+  }
 }
