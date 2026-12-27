@@ -24,6 +24,10 @@ export class Logger {
     this.minLevel = minLevel;
   }
 
+  getMinLevel(): LogLevel {
+    return this.minLevel;
+  }
+
   log(level: LogLevel, message: string, context?: Record<string, unknown>): LogRecord {
     const record: LogRecord = {
       level,
