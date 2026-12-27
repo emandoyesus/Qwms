@@ -28,6 +28,10 @@ export class WorkflowEngine {
     return this.queue.size();
   }
 
+  isEmpty(): boolean {
+    return this.queue.isEmpty();
+  }
+
   clearQueue(): void {
     this.queue.clear();
   }
