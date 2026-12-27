@@ -59,6 +59,10 @@ export class TaskQueue {
     return this.items.length === 0;
   }
 
+  isFull(): boolean {
+    return this.maxSize !== undefined && this.items.length >= this.maxSize;
+  }
+
   size(): number {
     return this.items.length;
   }
