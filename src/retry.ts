@@ -15,6 +15,18 @@ export class RetryPolicy {
   private readonly maxDelayMs?: number;
 
   constructor(options: RetryOptions) {
+    if (options.maxAttempts <= 0) {
+      throw new Error('RetryPolicy maxAttempts must be greater than zero');
+    }
+    if (options.baseDelayMs < 0) {
+      throw new Error('RetryPolicy baseDelayMs must be non-negative');
+    }
+    if (options.backoffFactor !== undefined && options.backoffFactor < 1) {
+      throw new Error('RetryPolicy backoffFactor must be at least 1');
+    }
+    if (options.maxDelayMs !== undefined && options.maxDelayMs < 0) {
+      throw new Error('RetryPolicy maxDelayMs must be non-negative');
+    }
     this.maxAttempts = options.maxAttempts;
     this.baseDelayMs = options.baseDelayMs;
     this.backoffFactor = options.backoffFactor ?? 2;
