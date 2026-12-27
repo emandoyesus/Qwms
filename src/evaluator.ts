@@ -29,4 +29,12 @@ export class OutputEvaluator {
   evaluateAll(results: AgentResult[], maxExpectedSteps = 5): EvaluationScore[] {
     return results.map((result) => this.evaluate(result, maxExpectedSteps));
   }
+
+  passRate(scores: EvaluationScore[]): number {
+    if (scores.length === 0) {
+      return 0;
+    }
+    const passed = scores.filter((score) => score.passed).length;
+    return passed / scores.length;
+  }
 }
