@@ -33,6 +33,10 @@ export class AgentEventBus {
     return this.listeners.get(event)?.size ?? 0;
   }
 
+  hasListeners(event: AgentEventType): boolean {
+    return this.listenerCount(event) > 0;
+  }
+
   emit(event: AgentEventType, taskId: string): void {
     const group = this.listeners.get(event);
     if (!group) {
