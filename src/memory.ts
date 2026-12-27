@@ -34,6 +34,10 @@ export class AgentMemory {
     return Array.from(this.store.keys());
   }
 
+  entries(): MemoryEntry[] {
+    return Array.from(this.store.values());
+  }
+
   size(): number {
     return this.store.size;
   }
