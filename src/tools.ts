@@ -33,4 +33,8 @@ export class ToolRegistry {
   count(): number {
     return this.tools.size;
   }
+
+  clear(): void {
+    this.tools.clear();
+  }
 }
