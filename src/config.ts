@@ -14,8 +14,15 @@ export const DEFAULT_CONFIG: QwmsConfig = {
  * Merges partial overrides into the default Qwms runtime configuration.
  */
 export function createConfig(overrides: Partial<QwmsConfig> = {}): QwmsConfig {
-  return {
+  const config: QwmsConfig = {
     ...DEFAULT_CONFIG,
     ...overrides,
   };
+  if (config.defaultMaxSteps <= 0) {
+    throw new Error('QwmsConfig.defaultMaxSteps must be greater than zero');
+  }
+  if (config.maxQueueSize <= 0) {
+    throw new Error('QwmsConfig.maxQueueSize must be greater than zero');
+  }
+  return config;
 }
