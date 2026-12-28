@@ -24,6 +24,10 @@ export class WorkflowEngine {
     }
   }
 
+  enqueueStep(step: WorkflowStep): void {
+    this.queue.enqueue(step.task, step.priority ?? 'normal');
+  }
+
   pendingCount(): number {
     return this.queue.size();
   }
