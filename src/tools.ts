@@ -37,4 +37,12 @@ export class ToolRegistry {
   clear(): void {
     this.tools.clear();
   }
+
+  async invoke<TInput = unknown, TOutput = unknown>(name: string, input: TInput): Promise<TOutput> {
+    const tool = this.tools.get(name);
+    if (!tool) {
+      throw new Error(`Tool not found: ${name}`);
+    }
+    return (await tool.execute(input)) as TOutput;
+  }
 }
