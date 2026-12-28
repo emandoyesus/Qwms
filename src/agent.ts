@@ -24,6 +24,10 @@ export class AgentRunner {
     this.defaultMaxSteps = defaultMaxSteps;
   }
 
+  getDefaultMaxSteps(): number {
+    return this.defaultMaxSteps;
+  }
+
   async run(task: AgentTask): Promise<AgentResult> {
     const maxSteps = task.maxSteps ?? this.defaultMaxSteps;
     let stepsExecuted = 0;
