@@ -14,3 +14,10 @@ export function generateTaskId(prefix = 'task'): string {
 export function resetIdCounter(): void {
   counter = 0;
 }
+
+/**
+ * Returns the current task ID sequence counter value.
+ */
+export function getIdCounter(): number {
+  return counter;
+}
