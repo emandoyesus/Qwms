@@ -38,6 +38,10 @@ export class AgentMemory {
     return Array.from(this.store.values());
   }
 
+  values(): unknown[] {
+    return this.entries().map((entry) => entry.value);
+  }
+
   size(): number {
     return this.store.size;
   }
