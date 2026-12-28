@@ -28,6 +28,10 @@ export class Logger {
     return this.minLevel;
   }
 
+  shouldLog(level: LogLevel): boolean {
+    return LOG_LEVEL_WEIGHT[level] >= LOG_LEVEL_WEIGHT[this.minLevel];
+  }
+
   log(level: LogLevel, message: string, context?: Record<string, unknown>): LogRecord {
     const record: LogRecord = {
       level,
