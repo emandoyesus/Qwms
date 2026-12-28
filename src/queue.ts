@@ -63,6 +63,10 @@ export class TaskQueue {
     return this.maxSize !== undefined && this.items.length >= this.maxSize;
   }
 
+  getMaxSize(): number | undefined {
+    return this.maxSize;
+  }
+
   size(): number {
     return this.items.length;
   }
