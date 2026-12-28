@@ -23,3 +23,15 @@ export function validateTaskBatch(tasks: AgentTask[]): void {
     validateTask(task);
   }
 }
+
+/**
+ * Returns true when an AgentTask passes validation without throwing.
+ */
+export function isValidTask(task: AgentTask): boolean {
+  try {
+    validateTask(task);
+    return true;
+  } catch {
+    return false;
+  }
+}
