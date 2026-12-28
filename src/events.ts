@@ -37,6 +37,10 @@ export class AgentEventBus {
     return this.listenerCount(event) > 0;
   }
 
+  eventNames(): AgentEventType[] {
+    return Array.from(this.listeners.keys());
+  }
+
   emit(event: AgentEventType, taskId: string): void {
     const group = this.listeners.get(event);
     if (!group) {
