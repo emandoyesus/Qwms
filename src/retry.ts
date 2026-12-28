@@ -37,6 +37,10 @@ export class RetryPolicy {
     return attempt < this.maxAttempts;
   }
 
+  getMaxAttempts(): number {
+    return this.maxAttempts;
+  }
+
   getDelayMs(attempt: number): number {
     const delay = this.baseDelayMs * Math.pow(this.backoffFactor, Math.max(0, attempt - 1));
     return this.maxDelayMs !== undefined ? Math.min(delay, this.maxDelayMs) : delay;
