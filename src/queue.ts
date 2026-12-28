@@ -67,6 +67,10 @@ export class TaskQueue {
     return this.maxSize;
   }
 
+  toArray(): QueuedTask[] {
+    return [...this.items];
+  }
+
   size(): number {
     return this.items.length;
   }
