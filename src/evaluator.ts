@@ -37,4 +37,12 @@ export class OutputEvaluator {
     const passed = scores.filter((score) => score.passed).length;
     return passed / scores.length;
   }
+
+  averageScore(scores: EvaluationScore[]): number {
+    if (scores.length === 0) {
+      return 0;
+    }
+    const total = scores.reduce((sum, score) => sum + score.score, 0);
+    return total / scores.length;
+  }
 }
