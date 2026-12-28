@@ -49,6 +49,10 @@ export class MetricsCollector {
     return this.failedTasks / this.totalTasks;
   }
 
+  hasCompleted(): boolean {
+    return this.completedTasks > 0;
+  }
+
   averageSteps(): number {
     if (this.totalTasks === 0) {
       return 0;
