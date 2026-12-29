@@ -40,6 +40,14 @@ export class WorkflowEngine {
     this.queue.clear();
   }
 
+  async runNext(): Promise<AgentResult | undefined> {
+    const next = this.queue.dequeue();
+    if (!next) {
+      return undefined;
+    }
+    return this.runner.run(next.task);
+  }
+
   async runAll(): Promise<AgentResult[]> {
     const results: AgentResult[] = [];
     while (this.queue.size() > 0) {
