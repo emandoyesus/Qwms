@@ -30,6 +30,10 @@ export class ToolRegistry {
     return Array.from(this.tools.keys());
   }
 
+  listTools(): AgentTool[] {
+    return Array.from(this.tools.values());
+  }
+
   count(): number {
     return this.tools.size;
   }
