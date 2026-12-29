@@ -71,6 +71,10 @@ export class TaskQueue {
     return [...this.items];
   }
 
+  countByPriority(priority: TaskPriority): number {
+    return this.items.filter((item) => item.priority === priority).length;
+  }
+
   size(): number {
     return this.items.length;
   }
