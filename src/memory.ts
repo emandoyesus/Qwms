@@ -22,6 +22,10 @@ export class AgentMemory {
     return this.store.get(key)?.value as T | undefined;
   }
 
+  getEntry(key: string): MemoryEntry | undefined {
+    return this.store.get(key);
+  }
+
   has(key: string): boolean {
     return this.store.has(key);
   }
