@@ -26,3 +26,10 @@ export function createConfig(overrides: Partial<QwmsConfig> = {}): QwmsConfig {
   }
   return config;
 }
+
+/**
+ * Returns true if the provided QwmsConfig has valid numeric limits.
+ */
+export function isValidConfig(config: QwmsConfig): boolean {
+  return config.defaultMaxSteps > 0 && config.maxQueueSize > 0;
+}
