@@ -45,4 +45,8 @@ export class OutputEvaluator {
     const total = scores.reduce((sum, score) => sum + score.score, 0);
     return total / scores.length;
   }
+
+  allPassed(scores: EvaluationScore[]): boolean {
+    return scores.length > 0 && scores.every((score) => score.passed);
+  }
 }
