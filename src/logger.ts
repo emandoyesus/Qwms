@@ -15,6 +15,13 @@ const LOG_LEVEL_WEIGHT: Record<LogLevel, number> = {
 };
 
 /**
+ * Serializes a structured LogRecord into a JSON string.
+ */
+export function formatLogRecord(record: LogRecord): string {
+  return JSON.stringify(record);
+}
+
+/**
  * Structured logger for agent lifecycle and queue events.
  */
 export class Logger {
