@@ -41,6 +41,14 @@ export class AgentEventBus {
     return Array.from(this.listeners.keys());
   }
 
+  totalListenerCount(): number {
+    let total = 0;
+    for (const group of this.listeners.values()) {
+      total += group.size;
+    }
+    return total;
+  }
+
   emit(event: AgentEventType, taskId: string): void {
     const group = this.listeners.get(event);
     if (!group) {
